@@ -1,19 +1,39 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+)
+
+// func createBill() Bill {
+// 	reader := bufio.NewReader(os.Stdin);
+// }
 
 func main() {
-	x := getBill("Hein")
+	// myBill := createBill()
+	reader := bufio.NewReader(os.Stdin)
 
-	name, index := x.getName()
+	fmt.Print("Pls add something : ")
 
-	fmt.Print(x, "\n")
-	fmt.Print(index, name, "\n")
+	name, _ := reader.ReadString('\n')
 
-	fmt.Println("here two")
-
-	{
-		fmt.Println("here one")
-		defer fmt.Println("Done...")
-	}
+	fmt.Print("You add :", strings.TrimSpace(name))
 }
+
+// func main() {
+// 	x := getBill("Hein")
+
+// 	name, index := x.getName()
+
+// 	fmt.Print(x, "\n")
+// 	fmt.Print(index, name, "\n")
+
+// 	fmt.Println("here two")
+
+// 	{
+// 		fmt.Println("here one")
+// 		defer fmt.Println("Done...")
+// 	}
+// }
